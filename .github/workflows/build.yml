@@ -14,7 +14,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: cp -r UseWise-update2/app/. UseWise-source/app/
+      - run: for d in $(ls -d UseWise-update*/app | sort -V); do cp -r "$d"/. UseWise-source/app/; done
       - run: gradle assembleDebug
         working-directory: UseWise-source
       - uses: actions/upload-artifact@v4
